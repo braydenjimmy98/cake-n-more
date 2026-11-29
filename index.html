@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Layers | Homemade Cakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Sweet Layers</a>
+  <nav><a href="#cakes">Cakes</a><a href="#order">Order</a><button id="ownerBtn" class="link">Owner</button></nav>
+</header>
+
+<section class="hero">
+  <h1>Homemade cakes,<br>baked with a lot of frosting.</h1>
+  <p>Every cake here is made by hand in my kitchen. Browse the flavours, pick a favourite, and tell me when you need it.</p>
+  <a class="btn" href="#cakes">Browse cakes</a>
+</section>
+
+<main id="cakes">
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search cakes or flavours" aria-label="Search cakes">
+    <div id="chips" class="chips"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>No cakes match that search. Try another flavour or category.</p>
+</main>
+
+<section id="order" class="order">
+  <h2>Order a cake</h2>
+  <p>Fill this in and it opens a WhatsApp message to me with your details.</p>
+  <form id="orderForm">
+    <label>Your name<input name="name" required></label>
+    <label>Cake you want<input name="cake" required></label>
+    <label>Date needed<input name="date" type="date" required></label>
+    <label>Anything else?<textarea name="msg" rows="3"></textarea></label>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+</section>
+
+<footer>Made with love and butter. Edit your details in script.js.</footer>
+
+<dialog id="detail"><div id="detailBody"></div><button class="btn small" id="closeDetail">Close</button></dialog>
+
+<dialog id="adminDlg">
+  <h2>Add a cake</h2>
+  <form id="addForm">
+    <label>Name<input name="name" required></label>
+    <label>Category<input name="category" list="cats" required placeholder="Birthday, Wedding, Cupcakes..."></label>
+    <datalist id="cats"></datalist>
+    <label>Flavours<input name="flavours" placeholder="Vanilla, strawberry"></label>
+    <label>Price<input name="price" placeholder="From AED 120"></label>
+    <label>Description<textarea name="desc" rows="3"></textarea></label>
+    <label>Photo<input name="photo" type="file" accept="image/*"></label>
+    <div class="row"><button class="btn" type="submit">Save cake</button><button class="btn ghost" type="button" id="closeAdmin">Cancel</button></div>
+  </form>
+</dialog>
+<button id="addBtn" class="fab" hidden>+ Add cake</button>
+<script src="script.js"></script>
+</body>
+</html>
