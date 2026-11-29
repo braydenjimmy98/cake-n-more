@@ -1,5 +1,5 @@
 // ---- EDIT THESE ----
-const WHATSAPP = "971500000000";   // your number, country code first, no + or spaces
+const WHATSAPP = "971581962396";   // your number, country code first, no + or spaces
 const OWNER_PASSWORD = "cake123";  // change this. Note: it only hides the buttons, it is not real security.
 // --------------------
 const seed = [
