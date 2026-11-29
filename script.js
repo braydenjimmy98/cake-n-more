@@ -2,13 +2,7 @@
 const WHATSAPP = "971581962396";   // your number, country code first, no + or spaces
 const OWNER_PASSWORD = "cake123";  // change this. Note: it only hides the buttons, it is not real security.
 // --------------------
-const seed = [
-  {id:1,name:"Strawberry Dream",category:"Birthday",flavours:"Vanilla, strawberry cream",price:"From AED 140",desc:"Fluffy vanilla sponge with fresh strawberries and whipped cream.",emoji:"🍓"},
-  {id:2,name:"Chocolate Fudge Tower",category:"Birthday",flavours:"Dark chocolate",price:"From AED 160",desc:"Three rich fudge layers with glossy chocolate ganache.",emoji:"🍫"},
-  {id:3,name:"Pistachio Rose",category:"Wedding",flavours:"Pistachio, rose",price:"From AED 300",desc:"A soft pistachio cake with rose buttercream and petals.",emoji:"🌹"},
-  {id:4,name:"Rainbow Cupcakes",category:"Cupcakes",flavours:"Vanilla, funfetti",price:"AED 60 / half dozen",desc:"Colourful sprinkles baked right into every cupcake.",emoji:"🧁"},
-  {id:5,name:"Lotus Cheesecake",category:"Cheesecakes",flavours:"Lotus biscoff",price:"From AED 130",desc:"Creamy baked cheesecake on a crunchy biscuit base.",emoji:"🍰"}
-];
+
 let cakes = JSON.parse(localStorage.getItem("cakes") || "null") || seed;
 let owner = false, cat = "All", q = "";
 const $ = s => document.querySelector(s);
