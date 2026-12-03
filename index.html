@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cake N More — handmade celebration cakes, cupcakes and custom patisserie.">
+  <meta name="description" content="Cake N More — handmade cakes for memorable celebrations.">
   <title>Cake N More | Handmade Celebration Cakes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,42 +16,97 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Cake N More home"><span class="brand-mark">C<span>&amp;</span>M</span><span>Cake N More</span></a>
+    <a class="brand" href="#home"><span class="brand-monogram">C<span>&amp;</span>M</span><span>Cake N More</span></a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Open menu">☰</button>
-    <nav class="nav" id="mainNav"><a href="#cakes">Cakes</a><a href="#about">About</a><a href="#contact">Contact</a><button class="nav-owner" id="ownerNavBtn" type="button">Owner</button></nav>
+    <nav class="nav" id="mainNav">
+      <a href="#cakes">Cakes</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <button class="nav-owner" id="ownerNavBtn" type="button">Owner</button>
+    </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-content reveal"><p class="eyebrow">Handcrafted with love</p><h1>Beautiful cakes for your sweetest moments.</h1><p class="hero-tagline">Elegant, freshly baked creations made for birthdays, weddings and every celebration in between.</p><a class="button button-primary" href="#cakes">Order Now</a></div>
-      <div class="hero-art reveal" aria-label="Assortment of celebration cakes"><div class="cake-illustration"><span>✿</span><div class="cake-tier tier-top"></div><div class="cake-tier tier-middle"></div><div class="cake-tier tier-bottom"></div></div></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">Handcrafted with love</p>
+        <h1>Beautiful cakes for your sweetest moments.</h1>
+        <p class="hero-tagline">Elegant, freshly baked creations for birthdays, weddings and every celebration in between.</p>
+        <a class="button button-primary" href="#cakes">Order Now</a>
+      </div>
+      <div class="hero-art reveal" aria-label="Decorated celebration cake illustration">
+        <div class="cake-illustration"><span>✿</span><div class="tier tier-top"></div><div class="tier tier-middle"></div><div class="tier tier-bottom"></div></div>
+      </div>
     </section>
 
     <section class="catalogue section" id="cakes">
       <div class="section-heading reveal"><p class="eyebrow">Our collection</p><h2>Something special for every occasion</h2></div>
-      <div class="catalogue-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="cakeSearch" type="search" placeholder="Search cakes" aria-label="Search cakes"></label><div class="filter-chips" id="categoryFilters"></div></div>
-      <div class="cake-grid" id="cakeGrid"></div><p class="empty-state" id="cakeEmpty" hidden>No cakes match your search.</p>
+      <div class="catalogue-tools">
+        <label class="search-box"><span>⌕</span><input id="cakeSearch" type="search" placeholder="Search cakes" aria-label="Search cakes"></label>
+        <div class="filter-chips" id="categoryFilters"></div>
+      </div>
+      <div class="cake-grid" id="cakeGrid"></div>
+      <p class="empty-state" id="cakeEmpty" hidden>No cakes match your search.</p>
     </section>
 
-    <section class="about section" id="about"><div class="about-image reveal"><div class="pastry-art">🎂</div></div><div class="about-copy reveal"><p class="eyebrow">The baker behind the cake</p><h2>Baked slowly. Served joyfully.</h2><p>At Cake N More, every sponge is baked with care, every detail is finished by hand, and every order is made to feel personal. We believe a beautiful cake should taste every bit as wonderful as it looks.</p></div></section>
+    <section class="about section" id="about">
+      <div class="about-image reveal"><div class="pastry-art">🎂</div></div>
+      <div class="about-copy reveal"><p class="eyebrow">The baker behind the cake</p><h2>Baked slowly. Served joyfully.</h2><p>At Cake N More, every sponge is baked with care, every detail is finished by hand, and every order is made to feel personal. We believe a beautiful cake should taste every bit as wonderful as it looks.</p></div>
+    </section>
 
-    <section class="contact section" id="contact"><p class="eyebrow">Let's celebrate</p><h2>Ready to create something lovely?</h2><p>Tell us about your occasion and we’ll help make it unforgettable.</p><div class="contact-links"><a class="button button-primary" id="whatsappLink" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="button button-outline" id="instagramLink" href="#" target="_blank" rel="noopener">Follow on Instagram</a></div></section>
+    <section class="contact section" id="contact">
+      <p class="eyebrow">Let's celebrate</p><h2>Ready to create something lovely?</h2>
+      <p>Tell us about your occasion and we’ll help make it unforgettable.</p>
+      <div class="contact-links"><a class="button button-primary" id="whatsappLink" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="button button-outline" id="instagramLink" href="#" target="_blank" rel="noopener">Follow on Instagram</a></div>
+    </section>
   </main>
+
   <footer><p>© <span id="year"></span> Cake N More. Made with sugar, flour &amp; love.</p></footer>
 
-  <dialog class="modal" id="orderModal"><form class="modal-card" id="orderForm"><button class="modal-close" type="button" data-close="orderModal" aria-label="Close">×</button><p class="eyebrow">Place an order</p><h2>Tell us what you need</h2><label>Customer name<input name="customerName" required autocomplete="name"></label><label>Phone number<input name="phone" required type="tel" autocomplete="tel"></label><label>Cake<select name="cakeId" id="orderCakeSelect" required></select></label><div class="form-row"><label>Quantity<input name="quantity" type="number" min="1" value="1" required></label><label>Pickup / delivery date<input name="date" type="date" required></label></div><label>Notes<textarea name="notes" rows="3" placeholder="Flavours, colours, message or delivery details"></textarea></label><button class="button button-primary full" type="submit">Save order</button></form></dialog>
+  <dialog class="modal" id="orderModal">
+    <form class="modal-card" id="orderForm">
+      <button class="modal-close" type="button" data-close="orderModal" aria-label="Close">×</button>
+      <p class="eyebrow">Place an order</p><h2>Tell us what you need</h2>
+      <label>Customer name<input name="customerName" required autocomplete="name"></label>
+      <label>Phone number<input name="phone" required type="tel" autocomplete="tel"></label>
+      <label>Cake<select name="cakeId" id="orderCakeSelect" required></select></label>
+      <div class="form-row"><label>Quantity<input name="quantity" type="number" min="1" value="1" required></label><label>Pickup / delivery date<input name="date" type="date" required></label></div>
+      <label>Notes<textarea name="notes" rows="3" placeholder="Flavours, colours, message or delivery details"></textarea></label>
+      <button class="button button-primary full" type="submit">Save order</button>
+    </form>
+  </dialog>
 
-  <dialog class="modal" id="loginModal"><form class="modal-card login-card" id="loginForm"><button class="modal-close" type="button" data-close="loginModal" aria-label="Close">×</button><p class="eyebrow">Owner access</p><h2>Welcome back</h2><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><p class="form-error" id="loginError"></p><button class="button button-primary full" type="submit">Sign in</button></form></dialog>
+  <dialog class="modal" id="loginModal">
+    <form class="modal-card login-card" id="loginForm">
+      <button class="modal-close" type="button" data-close="loginModal" aria-label="Close">×</button>
+      <p class="eyebrow">Owner access</p><h2>Welcome back</h2>
+      <label>Email<input name="email" type="email" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <p class="form-error" id="loginError"></p>
+      <button class="button button-primary full" type="submit">Sign in</button>
+    </form>
+  </dialog>
 
   <section class="owner-area" id="ownerArea" hidden>
     <div class="owner-header"><div><p class="eyebrow">Private area</p><h2>Owner dashboard</h2></div><button class="button button-outline" id="logoutBtn" type="button">Sign out</button></div>
     <div class="owner-tabs"><button class="tab active" data-owner-tab="cakesTab">Cakes</button><button class="tab" data-owner-tab="salesTab">Sales</button></div>
     <div class="owner-tab active" id="cakesTab"><div class="dashboard-actions"><h3>Manage cakes</h3><button class="button button-primary" id="addCakeBtn" type="button">+ Add cake</button></div><div class="owner-cake-list" id="ownerCakeList"></div></div>
-    <div class="owner-tab" id="salesTab"><div class="sales-summary"><article><span>Total sales</span><strong id="totalSales">AED 0</strong></article><article><span>Number of orders</span><strong id="orderCount">0</strong></article><article><span>Best-selling cake</span><strong id="bestCake">—</strong></article></div><div class="sales-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="salesSearch" type="search" placeholder="Search orders"></label><input id="dateFilter" type="date" aria-label="Filter by date"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Items</th><th>Qty</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="salesBody"></tbody></table></div></div>
+    <div class="owner-tab" id="salesTab">
+      <div class="sales-summary"><article><span>Total sales</span><strong id="totalSales">AED 0</strong></article><article><span>Number of orders</span><strong id="orderCount">0</strong></article><article><span>Best-selling cake</span><strong id="bestCake">—</strong></article></div>
+      <div class="sales-tools"><label class="search-box"><span>⌕</span><input id="salesSearch" type="search" placeholder="Search orders"></label><input id="dateFilter" type="date" aria-label="Filter by date"></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Items</th><th>Qty</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="salesBody"></tbody></table></div>
+    </div>
   </section>
 
-  <dialog class="modal" id="cakeModal"><form class="modal-card" id="cakeForm"><button class="modal-close" type="button" data-close="cakeModal" aria-label="Close">×</button><p class="eyebrow">Cake details</p><h2 id="cakeFormTitle">Add a cake</h2><input name="id" type="hidden"><label>Name<input name="name" required></label><label>Description<textarea name="description" rows="3" required></textarea></label><div class="form-row"><label>Price (AED)<input name="price" type="number" min="0" step="1" required></label><label>Category<input name="category" list="categoryOptions" required placeholder="Birthday"></label></div><datalist id="categoryOptions"></datalist><label>Photo upload<input name="photo" type="file" accept="image/*"></label><label>Or image URL<input name="imageUrl" type="url" placeholder="https://..."></label><label>Availability<select name="available"><option value="true">Available</option><option value="false">Sold out</option></select></label><p class="form-error" id="cakeError"></p><button class="button button-primary full" type="submit">Save cake</button></form></dialog>
-
+  <dialog class="modal" id="cakeModal">
+    <form class="modal-card" id="cakeForm">
+      <button class="modal-close" type="button" data-close="cakeModal" aria-label="Close">×</button>
+      <p class="eyebrow">Cake details</p><h2 id="cakeFormTitle">Add a cake</h2><input name="id" type="hidden">
+      <label>Name<input name="name" required></label><label>Description<textarea name="description" rows="3" required></textarea></label>
+      <div class="form-row"><label>Price (AED)<input name="price" type="number" min="0" step="1" required></label><label>Category<input name="category" list="categoryOptions" required placeholder="Birthday"></label></div>
+      <datalist id="categoryOptions"></datalist><label>Photo upload<input name="photo" type="file" accept="image/*"></label><label>Or image URL<input name="imageUrl" type="url" placeholder="https://..."></label>
+      <label>Availability<select name="available"><option value="true">Available</option><option value="false">Sold out</option></select></label><p class="form-error" id="cakeError"></p>
+      <button class="button button-primary full" type="submit">Save cake</button>
+    </form>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>

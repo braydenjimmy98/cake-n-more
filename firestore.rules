@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Customers may read the published cake catalogue.
+    match /cakes/{cakeId} {
+      allow read: if true;
+
+      // Replace YOUR_OWNER_UID with the UID shown for the owner in
+      // Firebase Authentication → Users.
+      allow create, update, delete: if request.auth != null
+        && request.auth.uid == "YOUR_OWNER_UID";
+    }
+
+    // Anyone may place an order, but only the owner can read or manage it.
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null
+        && request.auth.uid == "YOUR_OWNER_UID";
+    }
+  }
+}
